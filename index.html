@@ -841,10 +841,276 @@
         scroll-behavior: auto !important;
       }
     }
+
+    /* ── Flow Navigator ── */
+    .flow-nav {
+      display: flex;
+      align-items: stretch;
+      gap: 0;
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+      margin-bottom: var(--space-xl);
+    }
+    .flow-step {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      padding: var(--space-md) var(--space-sm);
+      border: none;
+      border-right: var(--hairline);
+      background: transparent;
+      cursor: pointer;
+      text-align: center;
+      position: relative;
+      transition: background var(--dur-micro) var(--ease-out);
+    }
+    .flow-step:last-child { border-right: none; }
+    .flow-step:hover { background: var(--surface-container-high); }
+    .flow-step.is-active {
+      background: var(--primary-container);
+    }
+    .flow-step-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      width: 22px; height: 22px;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .flow-step.is-active .flow-step-num {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .flow-step-label {
+      font-family: var(--font-headline);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      line-height: 1.25;
+    }
+    .flow-step-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      line-height: 1.3;
+    }
+    .flow-arrow {
+      display: flex;
+      align-items: center;
+      padding: 0 var(--space-xs);
+      color: var(--outline);
+      font-size: 1.1rem;
+      pointer-events: none;
+      flex-shrink: 0;
+      border-right: none !important;
+    }
+    .flow-panel { display: none; }
+    .flow-panel.is-active { display: contents; }
+
+    /* DIY vs Pro toggle panel */
+    .dvp-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-lg);
+      margin-top: var(--space-md);
+    }
+    .dvp-col {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .dvp-col ul {
+      margin: var(--space-sm) 0 0 0;
+      padding-left: var(--space-md);
+      color: var(--on-surface);
+    }
+    .dvp-col li + li { margin-top: var(--space-xs); }
+
+    /* DIY Aids panel */
+    .aids-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .aid-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex; flex-direction: column; gap: var(--space-xs);
+    }
+    .aid-card-title { font-weight: 600; color: var(--on-surface); font-size: 0.9375rem; }
+    .aid-card-body  { font-size: 0.875rem; color: var(--on-surface-variant); }
+    .aid-add-row {
+      display: flex; gap: var(--space-sm); margin-top: var(--space-md);
+      flex-wrap: wrap; align-items: flex-end;
+    }
+    .aid-add-row .input-control { flex: 1; min-width: 160px; }
+
+    /* Pro Links panel */
+    .pro-table { width: 100%; border-collapse: collapse; margin-top: var(--space-md); }
+    .pro-table th {
+      text-align: left; padding: var(--space-sm);
+      border-bottom: var(--hairline-control);
+      font-family: var(--font-label); font-size: var(--label-size);
+      color: var(--on-surface-variant); white-space: nowrap;
+    }
+    .pro-table td {
+      padding: var(--space-md) var(--space-sm);
+      border-bottom: var(--hairline); vertical-align: top;
+    }
+    .pro-table tbody tr:hover { background: var(--surface-container-high); }
+    .stars { color: var(--warning); font-size: 0.875rem; }
+    .best-badge {
+      display: inline-flex; align-items: center; padding: 2px 8px;
+      border-radius: var(--rounded-full);
+      background: var(--primary-container); color: var(--on-primary-container);
+      font-family: var(--font-label); font-size: var(--label-size); font-weight: 600;
+    }
+
+    .community-box {
+      margin-top: var(--space-lg);
+      padding: var(--space-lg);
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      border: var(--hairline);
+    }
+    .community-feed { display: flex; flex-direction: column; gap: var(--space-md); margin-top: var(--space-md); }
+    .community-post {
+      background: var(--surface-container-low); border: var(--hairline);
+      border-radius: var(--rounded); padding: var(--space-md);
+    }
+    .community-post-meta {
+      font-family: var(--font-label); font-size: var(--label-size);
+      color: var(--on-surface-variant); margin-top: var(--space-xs);
+    }
+    .community-add { display: flex; gap: var(--space-sm); margin-top: var(--space-md); flex-wrap: wrap; }
+    .community-add textarea {
+      flex: 1; min-width: 200px; min-height: 72px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline-control); border-radius: var(--rounded);
+      color: var(--on-surface); font-family: var(--font-body); font-size: var(--body-size);
+      resize: vertical;
+    }
+    @media (max-width: 640px) {
+      .flow-nav { flex-wrap: wrap; }
+      .flow-arrow { display: none; }
+      .dvp-grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
   <main class="page-grid">
+
+    <!-- ── 4-Step Flow Navigator ── -->
+    <nav class="flow-nav" aria-label="Application flow steps" id="flow-nav">
+      <button type="button" class="flow-step is-active" id="flow-btn-1" onclick="switchFlowStep(1)" aria-pressed="true">
+        <span class="flow-step-num">1</span>
+        <span class="flow-step-label">Home Maintenance</span>
+        <span class="flow-step-sub">Base Plan · Customize</span>
+      </button>
+      <span class="flow-arrow" aria-hidden="true">›</span>
+      <button type="button" class="flow-step" id="flow-btn-2" onclick="switchFlowStep(2)" aria-pressed="false">
+        <span class="flow-step-num">2</span>
+        <span class="flow-step-label">DIY vs Pro</span>
+        <span class="flow-step-sub">Admin recommends</span>
+      </button>
+      <span class="flow-arrow" aria-hidden="true">›</span>
+      <button type="button" class="flow-step" id="flow-btn-3" onclick="switchFlowStep(3)" aria-pressed="false">
+        <span class="flow-step-num">3</span>
+        <span class="flow-step-label">DIY Aids</span>
+        <span class="flow-step-sub">Guides · Materials</span>
+      </button>
+      <span class="flow-arrow" aria-hidden="true">›</span>
+      <button type="button" class="flow-step" id="flow-btn-4" onclick="switchFlowStep(4)" aria-pressed="false">
+        <span class="flow-step-num">4</span>
+        <span class="flow-step-label">Pro Links</span>
+        <span class="flow-step-sub">Rating · Best offer</span>
+      </button>
+    </nav>
+
+    <!-- Step 2: DIY vs Pro panel (hidden by default) -->
+    <section id="flow-panel-2" class="flow-panel" aria-label="DIY vs Pro breakdown" hidden>
+      <div class="masthead" style="padding-bottom: var(--space-lg); border-bottom: var(--hairline);">
+        <div class="masthead-copy">
+          <span class="label">Step 2 — Choose your approach</span>
+          <h2 class="headline section-title">DIY vs <strong>Licensed Pro</strong></h2>
+          <p class="caption-muted">Select your system to see what you can do yourself and what requires a certified technician.</p>
+        </div>
+      </div>
+      <div class="dvp-grid" id="dvp-grid"></div>
+    </section>
+
+    <!-- Step 3: DIY Aids & Guides panel (hidden by default) -->
+    <section id="flow-panel-3" class="flow-panel" aria-label="DIY aids and guides" hidden>
+      <div class="masthead" style="padding-bottom: var(--space-lg); border-bottom: var(--hairline);">
+        <div class="masthead-copy">
+          <span class="label">Step 3 — DIY resources</span>
+          <h2 class="headline section-title">Aids · Guides · <strong>Materials</strong></h2>
+          <p class="caption-muted">Guides and materials you can add or enhance for each task.</p>
+        </div>
+      </div>
+      <div class="aids-grid" id="aids-grid">
+        <div class="aid-card"><span class="aid-card-title">Filter Replacement Guide</span><span class="aid-card-body">Step-by-step for HVAC and furnace filters. MERV 8–11 recommended.</span></div>
+        <div class="aid-card"><span class="aid-card-title">Condensate Drain Flush</span><span class="aid-card-body">Pour ¼ cup white vinegar monthly into the drain pan line during cooling season.</span></div>
+        <div class="aid-card"><span class="aid-card-title">GFCI/AFCI Test Walkthrough</span><span class="aid-card-body">Press TEST on every outlet quarterly — kitchen, bath, garage, outdoor.</span></div>
+        <div class="aid-card"><span class="aid-card-title">Sprinkler Winterization</span><span class="aid-card-body">Close main valve, then run each zone briefly before the pro blowout.</span></div>
+        <div class="aid-card"><span class="aid-card-title">Smoke Alarm Battery Swap</span><span class="aid-card-body">Replace 9V/AA batteries at every spring and fall time change.</span></div>
+        <div class="aid-card" id="aids-add-card" style="border-style:dashed; cursor:pointer; align-items:center; justify-content:center;" onclick="document.getElementById('aids-add-row').style.display='flex'">
+          <span class="aid-card-title" style="color:var(--on-surface-variant)">+ Add your own guide</span>
+        </div>
+      </div>
+      <div class="aid-add-row" id="aids-add-row" style="display:none">
+        <input type="text" class="input-control" id="aid-new-title" placeholder="Guide title">
+        <input type="text" class="input-control" id="aid-new-body" placeholder="Short description">
+        <button type="button" class="btn btn-primary" onclick="addAidCard()">Add</button>
+        <button type="button" class="btn btn-secondary" onclick="document.getElementById('aids-add-row').style.display='none'">Cancel</button>
+      </div>
+    </section>
+
+    <!-- Step 4: Pro Links panel (hidden by default) -->
+    <section id="flow-panel-4" class="flow-panel" aria-label="Pro links and ratings" hidden>
+      <div class="masthead" style="padding-bottom: var(--space-lg); border-bottom: var(--hairline);">
+        <div class="masthead-copy">
+          <span class="label">Step 4 — Find the best pro</span>
+          <h2 class="headline section-title">Pro Links · Rating · <strong>Best Offer</strong></h2>
+          <p class="caption-muted">Community-sourced pro recommendations. Add your own experience.</p>
+        </div>
+      </div>
+      <div class="panel" style="overflow-x:auto;">
+        <table class="pro-table" id="pro-table">
+          <thead>
+            <tr>
+              <th>Service</th>
+              <th>Provider</th>
+              <th>Rating</th>
+              <th>Best Offer</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody id="pro-table-body"></tbody>
+        </table>
+      </div>
+      <div class="community-box">
+        <span class="label">Community — add your experience</span>
+        <div class="community-feed" id="community-feed"></div>
+        <div class="community-add">
+          <textarea id="community-input" placeholder="Share your experience with a pro, a tip, or a best offer you found…"></textarea>
+          <button type="button" class="btn btn-primary" style="align-self:flex-end" onclick="addCommunityPost()">Post</button>
+        </div>
+      </div>
+    </section>
+
     <!-- Masthead -->
     <header class="masthead">
       <div class="masthead-copy">
@@ -1855,6 +2121,129 @@
       if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
         window.notebookAppApi.notifyAppReady();
       }
+    }
+
+    // ── Flow Navigator ──
+    const STEP_PANELS = [null, null, `flow-panel-2`, `flow-panel-3`, `flow-panel-4`];
+    const MAIN_SECTIONS = [`cadence-heading`, `checklist-heading`, `systems-heading`, `sources-heading`];
+    let currentStep = 1;
+
+    const PRO_DATA = [
+      { service: `HVAC Tune-up`, provider: `Aire Serv`, rating: 5, offer: `$89 seasonal special`, notes: `Includes filter + coil clean` },
+      { service: `Furnace Inspection`, provider: `HomeAdvisor Pro`, rating: 4, offer: `$75 first visit`, notes: `Licensed NATE-certified tech` },
+      { service: `Sprinkler Blowout`, provider: `Lawn Love`, rating: 5, offer: `$55 flat rate`, notes: `Includes backflow check` },
+      { service: `Electrical Panel Scan`, provider: `Mr. Electric`, rating: 4, offer: `Free estimate`, notes: `Thermal imaging included` },
+      { service: `Duct Cleaning`, provider: `Stanley Steemer`, rating: 4, offer: `$299 whole home`, notes: `Video scope on request` }
+    ];
+
+    let communityPosts = [
+      { text: `Used Aire Serv last fall — tech was on time and found a cracked heat exchanger. Saved us from CO issues.`, author: `Homeowner · Dec 2026` },
+      { text: `Lawn Love sprinkler blowout was quick and priced right. Booked online in 5 min.`, author: `Homeowner · Nov 2026` }
+    ];
+
+    function renderProTable() {
+      const tbody = document.getElementById(`pro-table-body`);
+      if (!tbody) return;
+      let html = ``;
+      PRO_DATA.forEach(function(row, i) {
+        const stars = `★`.repeat(row.rating) + `☆`.repeat(5 - row.rating);
+        const badge = i === 0 ? `<span class="best-badge" style="margin-left:6px">Best offer</span>` : ``;
+        html += `<tr>
+          <td>${escapeHtml(row.service)}</td>
+          <td>${escapeHtml(row.provider)}</td>
+          <td><span class="stars">${stars}</span></td>
+          <td>${escapeHtml(row.offer)}${badge}</td>
+          <td style="color:var(--on-surface-variant);font-size:0.875rem">${escapeHtml(row.notes)}</td>
+        </tr>`;
+      });
+      tbody.innerHTML = html;
+    }
+
+    function renderCommunityFeed() {
+      const feed = document.getElementById(`community-feed`);
+      if (!feed) return;
+      if (communityPosts.length === 0) {
+        feed.innerHTML = `<p class="caption-muted">No posts yet. Share your experience below.</p>`;
+        return;
+      }
+      feed.innerHTML = communityPosts.map(function(p) {
+        return `<div class="community-post">
+          <span>${escapeHtml(p.text)}</span>
+          <span class="community-post-meta">${escapeHtml(p.author)}</span>
+        </div>`;
+      }).join(``);
+    }
+
+    function addCommunityPost() {
+      const input = document.getElementById(`community-input`);
+      if (!input || !input.value.trim()) return;
+      communityPosts.unshift({ text: input.value.trim(), author: `You · just now` });
+      input.value = ``;
+      renderCommunityFeed();
+    }
+
+    function addAidCard() {
+      const title = document.getElementById(`aid-new-title`);
+      const body  = document.getElementById(`aid-new-body`);
+      if (!title || !title.value.trim()) return;
+      const grid = document.getElementById(`aids-grid`);
+      const addCard = document.getElementById(`aids-add-card`);
+      const card = document.createElement(`div`);
+      card.className = `aid-card`;
+      card.innerHTML = `<span class="aid-card-title">${escapeHtml(title.value.trim())}</span><span class="aid-card-body">${escapeHtml(body ? body.value.trim() : ``)}</span>`;
+      grid.insertBefore(card, addCard);
+      title.value = ``;
+      if (body) body.value = ``;
+      document.getElementById(`aids-add-row`).style.display = `none`;
+    }
+
+    function renderDvpGrid() {
+      const grid = document.getElementById(`dvp-grid`);
+      if (!grid) return;
+      let html = ``;
+      SYSTEMS.forEach(function(sys) {
+        let diyItems = sys.diyTasks.map(function(t) { return `<li>${escapeHtml(t)}</li>`; }).join(``);
+        let proItems = sys.proTasks.map(function(t) { return `<li>${escapeHtml(t)}</li>`; }).join(``);
+        html += `<div class="dvp-col">
+          <span class="tag tag-diy" style="margin-bottom:var(--space-sm)">${escapeHtml(sys.shortName)}</span>
+          <div style="margin-top:var(--space-sm)">
+            <span class="label">DIY homeowner</span>
+            <ul>${diyItems}</ul>
+          </div>
+          <div style="margin-top:var(--space-md)">
+            <span class="label">Licensed pro</span>
+            <ul>${proItems}</ul>
+          </div>
+        </div>`;
+      });
+      grid.innerHTML = html;
+    }
+
+    function switchFlowStep(step) {
+      currentStep = step;
+      // Update button states
+      for (let i = 1; i <= 4; i++) {
+        const btn = document.getElementById(`flow-btn-${i}`);
+        if (btn) {
+          btn.classList.toggle(`is-active`, i === step);
+          btn.setAttribute(`aria-pressed`, i === step ? `true` : `false`);
+        }
+      }
+      // Show/hide main content vs step panels
+      const mainSections = document.querySelectorAll(`.section, .masthead, .kpi-grid`);
+      mainSections.forEach(function(el) {
+        el.style.display = step === 1 ? `` : `none`;
+      });
+      // Show/hide step panels 2–4
+      for (let i = 2; i <= 4; i++) {
+        const panel = document.getElementById(`flow-panel-${i}`);
+        if (panel) panel.hidden = i !== step;
+      }
+      // Render on demand
+      if (step === 2) renderDvpGrid();
+      if (step === 4) { renderProTable(); renderCommunityFeed(); }
+      refreshIcons();
+      window.scrollTo({ top: 0, behavior: `smooth` });
     }
 
     document.addEventListener(`DOMContentLoaded`, initApp);
